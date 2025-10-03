@@ -51,7 +51,6 @@ public class JNotepad {
         JMenuBar menuBar = this.createMenuBar();
         this.frame.setJMenuBar(menuBar);
         Map.Entry<ViewModel, JPanel> entry = this.createTab(false);
-        JPanel tab = entry.getValue();
         this.addTabButton();
         this.setupMiddleMouseListener();
 
@@ -275,7 +274,7 @@ public class JNotepad {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
+        textArea.setDragEnabled(true);
         Document document = textArea.getDocument();
         UndoManager undoManager = new UndoManager();
         textArea.addMouseListener(new MouseAdapter() {
@@ -566,13 +565,6 @@ public class JNotepad {
                 }
             }
         });
-    }
-
-    private void removeCurrentTab() {
-        if (this.tabPane.getTabCount() <= 2) return;
-        this.viewModels.remove(this.tabPane.getSelectedIndex());
-        this.tabPane.remove(this.tabPane.getSelectedComponent());
-        this.tabPane.setSelectedComponent(this.tabPane.getComponentAt(this.tabPane.getTabCount() - 2));
     }
 
     private void removeTabByTitle(String title) {
@@ -1129,6 +1121,6 @@ public class JNotepad {
     }
 
     public static void main(String[] args) {
-        final JNotepad notepad = new JNotepad();
+        JNotepad notepad = new JNotepad();
     }
 }
